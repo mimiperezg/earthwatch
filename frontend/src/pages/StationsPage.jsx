@@ -103,6 +103,7 @@ export default function StationsPage({ user }) {
         />
       </div>
 
+      {error && <p>{error}</p>}
       <p>{total} stations found</p>
 
       <ul>

@@ -6,7 +6,7 @@ A web app for recording and exploring natural events and tracking environmental 
 - **Design documents:**
   - Station Monitor (Milena): [Design document](docs/design-document-stations.pdf)
   - Event Tracker (Rishabh): [Design document](docs/design-document-events.pdf)
-- **Video demo and presentation:** TODO (Rishabh, Milena)
+- **Video demo and presentation:** [Video](https://youtu.be/npgU2CwNGDI)
 - **Slides:** [Presentation](https://docs.google.com/presentation/d/1Qz0Sjyxqo3-u8Q1FVkZ5AhkGZG1RbhNE5olrmL1allw/edit?usp=sharing)
 
 <img src="images/events-screenshot.jpg" alt="Screenshot of the Events page" width="600">
@@ -96,13 +96,19 @@ Model: Claude Opus 5.5 (Claude Code)
    npm install
 ```
 
-3. Start MongoDB with Docker:
+3. Set up MongoDB. Either start a local database with Docker:
 
 ```bash
    docker run --name mongodb -p 27017:27017 -v mongodata:/data/db -d mongodb/mongodb-community-server:latest
 ```
 
-4. Import the mock data: in MongoDB Compass, connect to `mongodb://localhost:27017`, create a database named `earthwatch` with a collection named `events`, and import `data/events.json` (1,200 synthetic events). Then load the stations by running `npm run seed:stations`. It reads `db/data/stations.json` (1,000 stations generated with Mockaroo), adds 20 to 50 readings to each one with dates from the last 60 days, and replaces any stations already in the database.
+or use another database, such as MongoDB Atlas, by putting its connection string in a `.env` file in the project folder (it is git-ignored so your credentials stay private). Without it the app connects to `mongodb://localhost:27017`.
+
+```bash
+   MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/
+```
+
+4. Import the mock data: in MongoDB Compass, connect to your database, create a database named `earthwatch` with a collection named `events`, and import `data/events.json` (1,200 synthetic events). Then load the stations by running `npm run seed:stations`. It reads `db/data/stations.json` (1,000 stations generated with Mockaroo) and adds 20 to 50 readings to each one with dates from the last 60 days. Running it again replaces the seeded stations but keeps any stations created in the app.
 
 5. Build the frontend and start the server:
 
@@ -111,15 +117,9 @@ Model: Claude Opus 5.5 (Claude Code)
    npm start
 ```
 
-6. Open [http://localhost:3000](http://localhost:3000). By default, the app connects to `mongodb://localhost:27017`. To use another database, such as MongoDB Atlas, set the `MONGODB_URI` environment variable, or put it in a `.env` file in the project folder (it is git-ignored, so your credentials stay private):
+6. Open [http://localhost:3000](http://localhost:3000). Use `npm run dev` instead of `npm start` to restart the server automatically when files change.
 
-```bash
-   MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/
-```
-
-Use `npm run dev` instead of `npm start` to restart the server automatically when files change.
-
-The events in `data/events.json` are synthetic. The places are real locations where each type of event happens, but the events themselves, their dates, and their details are made up. The stations in `db/data/stations.json` and their readings are also synthetic. The cities and states are real but the stations and readings are made up.
+7. To deploy (for example on Render), use `npm install && npm run build` as the build command and `npm start` as the start command, and set the environment variables `MONGODB_URI`, `SESSION_SECRET` (a long random string), and `NODE_ENV=production`. The server won't start in production without `SESSION_SECRET`.
 
 ## Authors
 
