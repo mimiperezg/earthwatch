@@ -70,7 +70,9 @@ export default function StationsPage({ user }) {
       )}
       {user && <Link to="/stations/new">+ Add station</Link>}
       <div className="station-filters">
+        <label htmlFor="station-search">City</label>
         <input
+          id="station-search"
           type="search"
           placeholder="search by city"
           value={q}
@@ -80,7 +82,9 @@ export default function StationsPage({ user }) {
           }}
         />
 
+        <label htmlFor="station-type">Type</label>
         <select
+          id="station-type"
           value={type}
           onChange={(e) => {
             setType(e.target.value);
@@ -93,7 +97,9 @@ export default function StationsPage({ user }) {
           <option value="temperature">Temperature</option>
         </select>
 
+        <label htmlFor="station-state">State</label>
         <input
+          id="station-state"
           type="text"
           placeholder="filter by state"
           value={state}
@@ -104,7 +110,12 @@ export default function StationsPage({ user }) {
         />
       </div>
 
-      {error && <p>{error}</p>}
+      {error && (
+        <p className="error-message" role="alert">
+          {error}
+        </p>
+      )}
+
       <p>{total} stations found</p>
 
       <ul>
