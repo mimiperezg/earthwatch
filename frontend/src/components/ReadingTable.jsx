@@ -1,5 +1,6 @@
 import PropTypes from "prop-types";
 import "./ReadingTable.css";
+import { formatReadingDate } from "../stationFormat";
 
 export default function ReadingTable({
   readings,
@@ -38,11 +39,7 @@ export default function ReadingTable({
             reading.value < normalMin || reading.value > normalMax;
           return (
             <tr key={reading._id} className={outOfRange ? "out-of-range" : ""}>
-              <td>
-                {new Date(reading.date).toLocaleDateString(undefined, {
-                  timeZone: "UTC",
-                })}
-              </td>
+              <td>{formatReadingDate(reading.date)}</td>
               <td>
                 {reading.value} {unit}
               </td>

@@ -5,6 +5,7 @@ import ReadingTable from "../components/ReadingTable.jsx";
 import ReadingForm from "../components/ReadingForm.jsx";
 import ConfirmDialog from "../components/ConfirmDialog.jsx";
 import { STATION_TYPE_LABELS } from "../StationTypes.js";
+import { formatReadingDate, daysAgo } from "../stationFormat.js";
 import "./StationDetailPage.css";
 
 export default function StationDetailPage({ user }) {
@@ -132,6 +133,15 @@ export default function StationDetailPage({ user }) {
   // does the viewer own this station
   const isOwner = user && station.ownerId === user._id;
 
+  // the newest reading or null if the station has none
+  const latestReading = station.readings.reduce(
+    (latest, reading) =>
+      !latest || new Date(reading.date) > new Date(latest.date)
+        ? reading
+        : latest,
+    null
+  );
+
   // show the station
   return (
     <div>
@@ -142,6 +152,11 @@ export default function StationDetailPage({ user }) {
       </p>
       <p>
         Normal Range: {station.normalMin} to {station.normalMax} {station.unit}
+      </p>
+      <p className="last-reading">
+        {latestReading
+          ? `Last reading: ${formatReadingDate(latestReading.date)} (${daysAgo(latestReading.date)})`
+          : "No readings yet"}
       </p>
 
       {isOwner && (
