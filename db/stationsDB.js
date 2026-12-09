@@ -110,19 +110,14 @@ export const deleteReading = async (stationId, readingId) => {
 };
 
 // stations with the most out-of-range readings in the last `days` days,
-// counted back from the most recent reading so the dashboard never goes empty
+// counted back from today
 export const getOutOfRangeStations = async (days, limit = 10) => {
   const db = await getDB();
   const collection = db.collection("stations");
 
-  // find the date of the newest reading in the whole collection
-  const [latest] = await collection
-    .aggregate([
-      { $unwind: "$readings" },
-      { $group: { _id: null, maxDate: { $max: "$readings.date" } } },
-    ])
-    .toArray();
-  const asOf = latest ? latest.maxDate : new Date();
+  // the end of the window is right now
+  const asOf = new Date();
+  // the start of the window , which is 'days' days before now
   const since = new Date(asOf.getTime() - days * MS_PER_DAY);
 
   const stations = await collection
