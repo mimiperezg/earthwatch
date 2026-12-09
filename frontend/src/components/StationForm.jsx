@@ -53,6 +53,7 @@ export default function StationForm({ initialValues, onSubmit, submitLabel }) {
           name="city"
           value={values.city}
           onChange={handleChange}
+          placeholder="e.g. Boston Charles Station"
           required
         />
       </label>
@@ -91,6 +92,7 @@ export default function StationForm({ initialValues, onSubmit, submitLabel }) {
           type="number"
           value={values.normalMin}
           onChange={handleChange}
+          placeholder="e.g. 0"
           required
         />
       </label>
@@ -102,6 +104,7 @@ export default function StationForm({ initialValues, onSubmit, submitLabel }) {
           type="number"
           value={values.normalMax}
           onChange={handleChange}
+          placeholder="e.g. 100"
           required
         />
       </label>

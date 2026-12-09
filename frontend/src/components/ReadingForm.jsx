@@ -45,6 +45,7 @@ export default function ReadingForm({
           name="value"
           value={values.value}
           onChange={handleChange}
+          placeholder="e.g. 42.5"
           required
         />
       </label>
@@ -56,6 +57,7 @@ export default function ReadingForm({
           name="date"
           value={values.date}
           onChange={handleChange}
+          placeholder="e.g. smoke from nearby fire"
           required
         />
       </label>
