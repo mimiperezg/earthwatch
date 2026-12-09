@@ -63,9 +63,15 @@ export default function StationsPage({ user }) {
   return (
     <div>
       <h1>Stations</h1>
+      {
+        <p>
+          <Link to="/stations/dashboard">View the Station Dashboard</Link> to
+          see which stations have the most abnormal readings.
+        </p>
+      }
       {user === null && (
         <p>
-          <Link to="/login">Log in</Link> to add your own stations
+          <Link to="/login">Log in</Link> to add your own stations.
         </p>
       )}
       {user && <Link to="/stations/new">+ Add station</Link>}
