@@ -1,46 +1,40 @@
-/* colors, fonts, and base element styles shared by the whole app.
-   component styles live next to each component */
+/* EarthWatch shared styles: colors, fonts, and buttons used by every page.
+   Each component keeps its own styles in its own .css file. */
+
+/* ---------- colors and sizes (change them here, every page updates) ---------- */
 :root {
-  --color-bg: #f2ebdd;
-  --color-surface: #faf5ec;
-  --color-text: #3b3329;
-  --color-muted: #6b5e4e;
-  --color-border: #e0d5c1;
-  /* pastel fills use the matching -text color on top for contrast */
-  --color-primary: #cdd4ab;
-  --color-primary-hover: #bcc595;
-  --color-primary-soft: #e6e9d2;
-  --color-primary-text: #3a4520;
-  --color-link: #56662a;
-  --color-chart: #a1ab74;
-  --color-danger: #efc3ae;
-  --color-danger-hover: #e6ad94;
-  --color-danger-text: #76290f;
-  --color-danger-soft: #f8e2d6;
-  --color-focus: #c98f45;
+  /* neutrals */
+  --color-bg: #f7f7f5; /* off-white page background */
+  --color-surface: #ffffff; /* white cards and inputs */
+  --color-text: #1f2421; /* near-black text */
+  --color-muted: #5b635d; /* gray for less important text */
+  --color-border: #daddd8; /* light gray lines */
+
+  /* brand */
+  --color-primary: #0c2b08; /* dark green: nav bar and main buttons */
+  --color-on-primary: #ffffff; /* white text on the green */
+  --color-link: #0c2b08; /* links */
+  --color-chart: #5e8a57; /* lighter green for chart bars */
+
+  /* red for delete buttons and error messages */
+  --color-danger: #a3271f;
 
   --radius: 8px;
-  --shadow: 0 1px 3px rgba(59, 51, 41, 0.1);
-  --font:
-    "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
-    serif;
-
-  font-family: var(--font);
-  color: var(--color-text);
-  background: var(--color-bg);
-  line-height: 1.5;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --font: Georgia, serif; /* placeholder until we pick fonts */
 }
 
-*,
-*::before,
-*::after {
+/* ---------- page ---------- */
+* {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  min-height: 100vh;
+  font-family: var(--font);
+  color: var(--color-text);
   background: var(--color-bg);
+  line-height: 1.5;
 }
 
 h1,
@@ -53,11 +47,13 @@ a {
   color: var(--color-link);
 }
 
+/* keyboard users can always see where they are (feedback) */
 :focus-visible {
-  outline: 3px solid var(--color-focus);
+  outline: 3px solid var(--color-primary);
   outline-offset: 2px;
 }
 
+/* ---------- forms: every input looks the same (consistency) ---------- */
 input,
 select,
 textarea,
@@ -69,8 +65,7 @@ input,
 select,
 textarea {
   width: 100%;
-  min-height: 2.6rem;
-  padding: 0.5rem 0.65rem;
+  padding: 0.5rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background: var(--color-surface);
@@ -80,67 +75,49 @@ textarea {
 label {
   display: block;
   font-weight: 600;
-  font-size: 0.9rem;
   margin-bottom: 0.25rem;
 }
 
-/* buttons and links styled as buttons */
+/* consistency */
 .btn {
   display: inline-block;
   padding: 0.5rem 1rem;
   border: 1px solid var(--color-primary);
   border-radius: var(--radius);
   background: var(--color-primary);
-  color: var(--color-primary-text);
+  color: var(--color-on-primary);
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
 }
 
+/* every button reacts when hovered*/
 .btn:hover {
-  background: var(--color-primary-hover);
+  opacity: 0.85;
 }
 
 .btn:disabled {
-  opacity: 0.6;
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
 .btn-secondary {
   background: transparent;
-  color: var(--color-primary-text);
-}
-
-.btn-secondary:hover {
-  background: var(--color-primary-soft);
+  color: var(--color-primary);
 }
 
 .btn-danger {
   background: var(--color-danger);
   border-color: var(--color-danger);
-  color: var(--color-danger-text);
-}
-
-.btn-danger:hover {
-  background: var(--color-danger-hover);
 }
 
 .error-message {
-  padding: 0.6rem 0.8rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-danger);
   border-radius: var(--radius);
-  background: var(--color-danger-soft);
-  color: var(--color-danger-text);
+  color: var(--color-danger);
 }
 
 .muted {
   color: var(--color-muted);
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
 }
