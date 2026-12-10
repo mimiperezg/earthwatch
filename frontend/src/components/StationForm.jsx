@@ -35,7 +35,7 @@ export default function StationForm({ initialValues, onSubmit, submitLabel }) {
 
   return (
     <form className="station-form" onSubmit={handleSubmit}>
-      {error && <p className="station-form-error">{error}</p>}
+      {error && <p className="error-message">{error}</p>}
 
       <label>
         Name

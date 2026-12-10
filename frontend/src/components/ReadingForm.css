@@ -17,9 +17,3 @@
   display: flex;
   gap: 0.5rem;
 }
-
-.reading-form-error {
-  width: 100%;
-  color: #8b1a1a;
-  font-weight: bold;
-}

@@ -7,10 +7,10 @@
 .reading-table td {
   padding: 0.5rem;
   text-align: left;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .reading-table .out-of-range {
-  background-color: #f8c9c9;
+  background: var(--color-danger-light);
   font-weight: bold;
 }
