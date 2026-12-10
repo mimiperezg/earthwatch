@@ -1,5 +1,47 @@
+/* small link above title */
+.back-link {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+/* name on the left and owner buttons on the right. they are aligned */
+.station-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.station-header h1 {
+  margin: 0;
+}
+
+/* location and type are smaller and grey */
+.station-meta {
+  margin: 0.25rem 0 0;
+  color: var(--color-muted);
+}
+
 .station-actions {
   display: flex;
   gap: 0.5rem;
-  margin: 1rem 0 1.5rem;
+}
+
+/* key facts side by side  */
+.station-facts {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 1rem;
+}
+
+/* small gray label above each value */
+.fact-label {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+/* no gaps between a label and its value */
+.station-facts p {
+  margin: 0;
 }

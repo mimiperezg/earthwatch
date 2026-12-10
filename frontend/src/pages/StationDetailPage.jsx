@@ -145,48 +145,72 @@ export default function StationDetailPage({ user }) {
   // show the station
   return (
     <div>
-      <Link to="/stations">Back to Stations</Link>
-      <h1>{station.name}</h1>
-      <p>
-        {station.city}, {station.state} - {STATION_TYPE_LABELS[station.type]}
-      </p>
-      <p>
-        Normal Range: {station.normalMin} to {station.normalMax} {station.unit}
-      </p>
-      <p className="last-reading">
-        {latestReading ? (
-          <>
-            Last reading:{" "}
-            <span className="mono">
-              {formatReadingDate(latestReading.date)}
-            </span>{" "}
-            ({daysAgo(latestReading.date)})
-          </>
-        ) : (
-          "No readings yet"
-        )}
-      </p>
+      <Link to="/stations" className="back-link">
+        Back to Stations
+      </Link>
 
-      {isOwner && (
-        <div className="station-actions">
-          <button
-            type="button"
-            onClick={() => navigate(`/stations/${station._id}/edit`)}
-          >
-            Edit station
-          </button>
-          <button
-            type="button"
-            className="delete-button"
-            onClick={() => setConfirmOpen(true)}
-          >
-            Delete station
-          </button>
+      {/* name on the left, owner actions on the right. they are on same line */}
+      <div className="station-header">
+        <div>
+          <h1>{station.name}</h1>
+          <p className="station-meta">
+            {station.city}, {station.state}
+          </p>
         </div>
-      )}
+
+        {isOwner && (
+          <div className="station-actions">
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => navigate(`/stations/${station._id}/edit`)}
+            >
+              Edit station
+            </button>
+            <button
+              type="button"
+              className="btn btn-danger"
+              onClick={() => setConfirmOpen(true)}
+            >
+              Delete station
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* key facts have small gray label above each value */}
+      <div className="station-facts">
+        <div>
+          <p className="fact-label">Type</p>
+          <p>{STATION_TYPE_LABELS[station.type]}</p>
+        </div>
+        <div>
+          <p className="fact-label">Normal range</p>
+          <p className="mono">
+            {station.normalMin} to {station.normalMax} {station.unit}
+          </p>
+        </div>
+        <div>
+          <p className="fact-label">Last reading</p>
+          <p>
+            {latestReading ? (
+              <>
+                <span className="mono">
+                  {formatReadingDate(latestReading.date)}
+                </span>{" "}
+                ({daysAgo(latestReading.date)})
+              </>
+            ) : (
+              "No readings yet"
+            )}
+          </p>
+        </div>
+      </div>
 
       {user && !isOwner && (
-        <p>Only the station's owner can add or change readings.</p>
+        <p className="muted">
+          Only the station&apos;s owner can add or change readings.
+        </p>
       )}
 
       <ConfirmDialog
