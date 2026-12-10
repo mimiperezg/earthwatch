@@ -1,7 +1,22 @@
+/* title on the left and add station button on right */
+.stations-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.stations-header h1 {
+  margin: 0;
+}
 .station-filters {
-  display: grid;
+  display: flex;
   gap: 0.75rem;
-  margin: 1rem 0;
+  margin: 1.5rem 0 1rem;
+}
+
+.filter {
+  flex: 1;
 }
 
 .station-pagination {
@@ -9,4 +24,31 @@
   align-items: center;
   gap: 1rem;
   margin-top: 1rem;
+}
+
+/* small gray countabove table  */
+.stations-count {
+  margin: 0 0 0.25rem;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.stations-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+}
+
+/* column names smaller and grey */
+.stations-table th {
+  text-align: left;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  border-bottom: 2px solid var(--color-text);
+}
+
+.stations-table td {
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--color-border);
 }

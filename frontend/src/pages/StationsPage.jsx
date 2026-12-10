@@ -62,62 +62,71 @@ export default function StationsPage({ user }) {
 
   return (
     <div>
-      <h1>Stations</h1>
-      {
-        <p>
-          <Link to="/stations/dashboard">View the Station Dashboard</Link> to
-          see which stations have the most abnormal readings.
-        </p>
-      }
+      {/* title on the left and the action on right */}
+      <div className="stations-header">
+        <h1>Stations</h1>
+        {user && (
+          <Link to="/stations/new" className="btn">
+            + Add station
+          </Link>
+        )}
+      </div>
+
+      <p>
+        <Link to="/stations/dashboard">View the Station Dashboard</Link> to see
+        which stations have the most abnormal readings.
+      </p>
+
       {user === null && (
         <p>
           <Link to="/login">Log in</Link> to add your own stations.
         </p>
       )}
-      {user && (
-        <Link to="/stations/new" className="btn">
-          + Add station
-        </Link>
-      )}
       <div className="station-filters">
-        <label htmlFor="station-search">City</label>
-        <input
-          id="station-search"
-          type="search"
-          placeholder="search by city"
-          value={q}
-          onChange={(e) => {
-            setQ(e.target.value);
-            setPage(1);
-          }}
-        />
+        <div className="filter">
+          <label htmlFor="station-search">City</label>
+          <input
+            id="station-search"
+            type="search"
+            placeholder="search by city"
+            value={q}
+            onChange={(e) => {
+              setQ(e.target.value);
+              setPage(1);
+            }}
+          />
+        </div>
 
-        <label htmlFor="station-type">Type</label>
-        <select
-          id="station-type"
-          value={type}
-          onChange={(e) => {
-            setType(e.target.value);
-            setPage(1);
-          }}
-        >
-          <option value="">All Types</option>
-          <option value="air_quality">Air Quality</option>
-          <option value="water_level">Water Level</option>
-          <option value="temperature">Temperature</option>
-        </select>
+        <div className="filter">
+          <label htmlFor="station-type">Type</label>
+          <select
+            id="station-type"
+            value={type}
+            onChange={(e) => {
+              setType(e.target.value);
+              setPage(1);
+            }}
+          >
+            <option value="">All Types</option>
+            <option value="air_quality">Air Quality</option>
+            <option value="water_level">Water Level</option>
+            <option value="temperature">Temperature</option>
+          </select>
+        </div>
 
-        <label htmlFor="station-state">State</label>
-        <input
-          id="station-state"
-          type="text"
-          placeholder="filter by state"
-          value={state}
-          onChange={(e) => {
-            setState(e.target.value);
-            setPage(1);
-          }}
-        />
+        <div className="filter">
+          <label htmlFor="station-state">State</label>
+          <input
+            id="station-state"
+            type="text"
+            placeholder="filter by state"
+            value={state}
+            onChange={(e) => {
+              setState(e.target.value);
+              setPage(1);
+            }}
+          />
+        </div>
       </div>
 
       {error && (
@@ -126,17 +135,32 @@ export default function StationsPage({ user }) {
         </p>
       )}
 
-      <p>{total} stations found</p>
+      <p className="stations-count">
+        <span className="mono">{total}</span> stations found
+      </p>
 
-      <ul>
-        {stations.map((station) => (
-          <li key={station._id}>
-            <Link to={`/stations/${station._id}`}>{station.name}</Link> (
-            {station.state}), {STATION_TYPE_LABELS[station.type]}
-          </li>
-        ))}
-      </ul>
-
+      <table className="stations-table">
+        <thead>
+          <tr>
+            <th>Station</th>
+            <th>Location</th>
+            <th>Type</th>
+          </tr>
+        </thead>
+        <tbody>
+          {stations.map((station) => (
+            <tr key={station._id}>
+              <td>
+                <Link to={`/stations/${station._id}`}>{station.name}</Link>
+              </td>
+              <td>
+                {station.city}, {station.state}
+              </td>
+              <td>{STATION_TYPE_LABELS[station.type]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
       <div className="station-pagination">
         <button
           type="button"
@@ -147,7 +171,8 @@ export default function StationsPage({ user }) {
           Previous
         </button>
         <span>
-          Page {page} of {Math.max(totalPages, 1)}
+          Page <span className="mono">{page}</span> of{" "}
+          <span className="mono">{Math.max(totalPages, 1)}</span>
         </span>
         <button
           type="button"
