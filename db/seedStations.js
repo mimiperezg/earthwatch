@@ -31,6 +31,30 @@ const STATION_TYPES = {
   },
 };
 
+// generic neighorhood names so stations in the same city can be distinguished better
+const AREAS = [
+  "Downtown",
+  "Riverside",
+  "Northside",
+  "Southside",
+  "Eastside",
+  "Westside",
+  "Hillcrest",
+  "Lakeside",
+  "Harbor",
+  "Parkview",
+  "Old Town",
+  "Midtown",
+  "Uptown",
+  "Fairview",
+  "Greenfield",
+  "Oakwood",
+  "Meadowbrook",
+  "Highland",
+  "Brookside",
+  "Westfield",
+];
+
 // read stations data from JSON file
 const stationsFileUrl = new URL("./data/stations.json", import.meta.url);
 // get file contents as text
@@ -65,12 +89,20 @@ const makeReadings = (config) => {
 // connect
 const db = await getDB();
 
+// to see how many stations have used the base name so far
+const nameCounts = {};
+
 // create full stations with mockaroo and seed data
 const fullStations = stations.map((station) => {
   const config = STATION_TYPES[station.type];
+  // counts stations of this type in the city
+  const key = `${station.city} ${station.type}`;
+  nameCounts[key] = (nameCounts[key] || 0) + 1;
+  // give them areas
+  const area = AREAS[nameCounts[key] - 1];
   return {
     ...station,
-    name: `${station.city} Monitoring Station`,
+    name: `${station.city} ${area} Station`,
     unit: config.unit,
     normalMin: config.normalMin,
     normalMax: config.normalMax,
