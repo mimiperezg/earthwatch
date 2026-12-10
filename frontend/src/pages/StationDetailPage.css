@@ -45,3 +45,14 @@
 .station-facts p {
   margin: 0;
 }
+
+/* bigger gap above the readings than inside the station info */
+.station-readings {
+  margin-top: 2rem;
+}
+
+/* make h3 headers smaller */
+.station-readings h3 {
+  font-size: 1rem;
+  margin: 1rem 0 0.5rem;
+}

@@ -223,38 +223,45 @@ export default function StationDetailPage({ user }) {
         onCancel={() => setConfirmOpen(false)}
       />
 
-      <h2>Readings ({station.readings.length})</h2>
+      <div className="station-readings">
+        <h2>Readings ({station.readings.length})</h2>
+        {isOwner && editingReading && (
+          <>
+            <h3>Edit reading</h3>
+            <ReadingForm
+              key={editingReading._id}
+              initialValues={{
+                value: editingReading.value,
+                date: editingReading.date.slice(0, 10),
+                notes: editingReading.notes,
+              }}
+              onSubmit={handleUpdateReading}
+              onCancel={() => setEditingReading(null)}
+              submitLabel="Save reading"
+            />
+          </>
+        )}
 
-      {isOwner && editingReading && (
-        <>
-          <h3>Edit reading</h3>
-          <ReadingForm
-            key={editingReading._id}
-            initialValues={{
-              value: editingReading.value,
-              date: editingReading.date.slice(0, 10),
-              notes: editingReading.notes,
-            }}
-            onSubmit={handleUpdateReading}
-            onCancel={() => setEditingReading(null)}
-            submitLabel="Save reading"
-          />
-        </>
-      )}
+        {isOwner && !editingReading && (
+          <>
+            <h3>Add a reading</h3>
+            <ReadingForm
+              onSubmit={handleAddReading}
+              submitLabel="Add reading"
+            />
+          </>
+        )}
 
-      {isOwner && !editingReading && (
-        <ReadingForm onSubmit={handleAddReading} submitLabel="Add reading" />
-      )}
-
-      <ReadingTable
-        readings={station.readings}
-        normalMin={station.normalMin}
-        normalMax={station.normalMax}
-        unit={station.unit}
-        canEdit={Boolean(isOwner)}
-        onEdit={setEditingReading}
-        onDelete={setReadingToDelete}
-      />
+        <ReadingTable
+          readings={station.readings}
+          normalMin={station.normalMin}
+          normalMax={station.normalMax}
+          unit={station.unit}
+          canEdit={Boolean(isOwner)}
+          onEdit={setEditingReading}
+          onDelete={setReadingToDelete}
+        />
+      </div>
 
       <ConfirmDialog
         open={Boolean(readingToDelete)}
