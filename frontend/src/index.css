@@ -19,7 +19,7 @@
   /* red for delete buttons and error messages */
   --color-danger: #a3271f;
 
-  --radius: 8px;
+  --radius: 0;
   --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   --font: Georgia, serif; /* placeholder until we pick fonts */
 }

@@ -68,11 +68,16 @@ export default function ReadingForm({
       </label>
 
       <div className="reading-form-actions">
-        <button type="submit" disabled={saving}>
+        <button type="submit" className="btn" disabled={saving}>
           {saving ? "Saving..." : submitLabel}
         </button>
         {onCancel && (
-          <button type="button" onClick={onCancel} disabled={saving}>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={onCancel}
+            disabled={saving}
+          >
             Cancel
           </button>
         )}

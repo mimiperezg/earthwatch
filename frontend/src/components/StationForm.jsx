@@ -109,7 +109,7 @@ export default function StationForm({ initialValues, onSubmit, submitLabel }) {
         />
       </label>
 
-      <button type="submit" disabled={saving}>
+      <button type="submit" className="btn" disabled={saving}>
         {submitLabel}
       </button>
     </form>

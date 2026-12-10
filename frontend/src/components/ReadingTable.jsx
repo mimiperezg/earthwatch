@@ -47,12 +47,16 @@ export default function ReadingTable({
               <td>{reading.notes}</td>
               {canEdit && (
                 <td>
-                  <button type="button" onClick={() => onEdit(reading)}>
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={() => onEdit(reading)}
+                  >
                     Edit
                   </button>{" "}
                   <button
                     type="button"
-                    className="delete-button"
+                    className="btn btn-danger"
                     onClick={() => onDelete(reading)}
                   >
                     Delete

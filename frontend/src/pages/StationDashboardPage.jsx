@@ -46,6 +46,7 @@ export default function StationDashboardPage() {
       <div className="dashboard-range">
         <button
           type="button"
+          className={range === "week" ? "btn" : "btn btn-secondary"}
           aria-pressed={range === "week"}
           onClick={() => setRange("week")}
         >
@@ -53,6 +54,7 @@ export default function StationDashboardPage() {
         </button>
         <button
           type="button"
+          className={range === "month" ? "btn" : "btn btn-secondary"}
           aria-pressed={range === "month"}
           onClick={() => setRange("month")}
         >

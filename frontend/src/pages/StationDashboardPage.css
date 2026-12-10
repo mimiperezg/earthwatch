@@ -4,11 +4,6 @@
   margin-bottom: 1.5rem;
 }
 
-.dashboard-range button[aria-pressed="true"] {
-  font-weight: bold;
-  text-decoration: underline;
-}
-
 .dashboard-table {
   width: 100%;
   border-collapse: collapse;

@@ -74,7 +74,11 @@ export default function StationsPage({ user }) {
           <Link to="/login">Log in</Link> to add your own stations.
         </p>
       )}
-      {user && <Link to="/stations/new">+ Add station</Link>}
+      {user && (
+        <Link to="/stations/new" className="btn">
+          + Add station
+        </Link>
+      )}
       <div className="station-filters">
         <label htmlFor="station-search">City</label>
         <input
@@ -136,6 +140,7 @@ export default function StationsPage({ user }) {
       <div className="station-pagination">
         <button
           type="button"
+          className="btn btn-secondary"
           disabled={page <= 1}
           onClick={() => setPage(page - 1)}
         >
@@ -146,6 +151,7 @@ export default function StationsPage({ user }) {
         </span>
         <button
           type="button"
+          className="btn btn-secondary"
           disabled={page >= totalPages}
           onClick={() => setPage(page + 1)}
         >
