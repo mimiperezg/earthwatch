@@ -16,7 +16,23 @@ export default function HomePage() {
           <Link to="/events">Explore natural events</Link>
         </li>
         <li>
-          <Link to="/stations">Browse monitoring stations</Link>
+          <h2>
+            <Link to="/stations">Stations</Link>
+          </h2>
+          <p>
+            Check current conditions at air quality, water level, and
+            temperature monitoring stations. Search by city, state, and type,
+            and see each station's latest readings.
+          </p>
+        </li>
+        <li>
+          <h2>
+            <Link to="/stations/dashboard">Station Dashboard</Link>
+          </h2>
+          <p>
+            See which stations have had the most out-of-range readings in the
+            past week or month.
+          </p>
         </li>
       </ul>
     </div>
