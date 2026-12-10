@@ -154,9 +154,17 @@ export default function StationDetailPage({ user }) {
         Normal Range: {station.normalMin} to {station.normalMax} {station.unit}
       </p>
       <p className="last-reading">
-        {latestReading
-          ? `Last reading: ${formatReadingDate(latestReading.date)} (${daysAgo(latestReading.date)})`
-          : "No readings yet"}
+        {latestReading ? (
+          <>
+            Last reading:{" "}
+            <span className="mono">
+              {formatReadingDate(latestReading.date)}
+            </span>{" "}
+            ({daysAgo(latestReading.date)})
+          </>
+        ) : (
+          "No readings yet"
+        )}
       </p>
 
       {isOwner && (

@@ -39,8 +39,8 @@ export default function ReadingTable({
             reading.value < normalMin || reading.value > normalMax;
           return (
             <tr key={reading._id} className={outOfRange ? "out-of-range" : ""}>
-              <td>{formatReadingDate(reading.date)}</td>
-              <td>
+              <td className="mono">{formatReadingDate(reading.date)}</td>
+              <td className="mono">
                 {reading.value} {unit}
               </td>
               <td>{outOfRange ? "Out of Range" : "Normal"}</td>

@@ -103,7 +103,7 @@ export default function StationDashboardPage() {
                   {station.city}, {station.state}
                 </td>
                 <td>{STATION_TYPE_LABELS[station.type]}</td>
-                <td>{station.outOfRangeCount}</td>
+                <td className="mono">{station.outOfRangeCount}</td>
               </tr>
             ))}
           </tbody>

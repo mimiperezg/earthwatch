@@ -3,18 +3,24 @@
 
 /* ---------- colors and sizes (change them here, every page updates) ---------- */
 :root {
-  /* neutrals */
-  --color-bg: #f7f7f5; /* off-white page background */
-  --color-surface: #ffffff; /* white cards and inputs */
-  --color-text: #1f2421; /* near-black text */
-  --color-muted: #5b635d; /* gray for less important text */
-  --color-border: #daddd8; /* light gray lines */
+  /* off white background */
+  --color-bg: #f7f7f5;
+  /* inputs */
+  --color-surface: #ffffff;
+  /* very close to black */
+  --color-text: #1f2421;
+  /* not as important text */
+  --color-muted: #5b635d;
+  --color-border: #daddd8;
 
-  /* brand */
-  --color-primary: #0c2b08; /* dark green: nav bar and main buttons */
-  --color-on-primary: #ffffff; /* white text on the green */
-  --color-link: #0c2b08; /* links */
-  --color-chart: #5e8a57; /* lighter green for chart bars */
+  /* dark green for nav bar and buttons */
+  --color-primary: #0c2b08;
+  /* white text on green */
+  --color-on-primary: #ffffff;
+  /* links */
+  --color-link: #0c2b08;
+  /* lighter green for the charts */
+  --color-chart: #5e8a57;
 
   /* red for delete buttons and error messages */
   --color-danger: #a3271f;
@@ -24,6 +30,8 @@
   --radius: 0;
   --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   --font: "Inter", sans-serif;
+  /* for dates, values, and readings */
+  --font-mono: "Roboto Mono", monospace;
 }
 
 /* ---------- page ---------- */
@@ -122,4 +130,8 @@ label {
 
 .muted {
   color: var(--color-muted);
+}
+
+.mono {
+  font-family: var(--font-mono);
 }

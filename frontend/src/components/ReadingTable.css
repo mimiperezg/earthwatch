@@ -12,5 +12,4 @@
 
 .reading-table .out-of-range {
   background: var(--color-danger-light);
-  font-weight: bold;
 }
