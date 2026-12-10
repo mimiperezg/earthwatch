@@ -5,6 +5,7 @@ import { STATION_TYPE_LABELS } from "../StationTypes";
 
 export default function StationDashboardPage() {
   const [range, setRange] = useState("week");
+  const [type, setType] = useState("");
   const [stations, setStations] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -14,7 +15,9 @@ export default function StationDashboardPage() {
       setLoading(true);
       setError("");
       try {
-        const res = await fetch(`/api/stations/dashboard?range=${range}`);
+        const res = await fetch(
+          `/api/stations/dashboard?range=${range}&type=${type}`
+        );
         if (!res.ok) {
           setError("Could not load the dashboard.");
           setLoading(false);
@@ -30,7 +33,7 @@ export default function StationDashboardPage() {
       }
     };
     loadDashboard();
-  }, [range]);
+  }, [range, type]);
 
   return (
     <div>
@@ -56,6 +59,18 @@ export default function StationDashboardPage() {
           Past month
         </button>
       </div>
+
+      <label htmlFor="dashboard-type"></label>
+      <select
+        id="dashboard-type"
+        value={type}
+        onChange={(e) => setType(e.target.value)}
+      >
+        <option value="">All Types</option>
+        <option value="air_quality">Air Quality</option>
+        <option value="water_level">Water Level</option>
+        <option value="temperature">Temperature</option>
+      </select>
 
       {error && <p>{error}</p>}
       {loading && <p>Loading...</p>}

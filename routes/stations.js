@@ -87,7 +87,8 @@ router.get("/", async (req, res) => {
 router.get("/dashboard", async (req, res) => {
   try {
     const days = req.query.range === "month" ? 30 : 7;
-    const { asOf, stations } = await getOutOfRangeStations(days);
+    const type = req.query.type || "";
+    const { asOf, stations } = await getOutOfRangeStations(days, type);
     res.json({ range: days === 30 ? "month" : "week", asOf, stations });
   } catch (err) {
     console.error("Error building dashboard:", err);

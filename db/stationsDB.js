@@ -111,7 +111,7 @@ export const deleteReading = async (stationId, readingId) => {
 
 // stations with the most out-of-range readings in the last `days` days,
 // counted back from today
-export const getOutOfRangeStations = async (days, limit = 10) => {
+export const getOutOfRangeStations = async (days, type, limit = 10) => {
   const db = await getDB();
   const collection = db.collection("stations");
 
@@ -122,6 +122,8 @@ export const getOutOfRangeStations = async (days, limit = 10) => {
 
   const stations = await collection
     .aggregate([
+      // stations of the chosen type. empty matches every station
+      { $match: type ? { type } : {} },
       { $unwind: "$readings" },
       { $match: { "readings.date": { $gte: since, $lte: asOf } } },
       {
