@@ -43,38 +43,42 @@ export default function StationDashboardPage() {
         may need attention.
       </p>
 
-      <div className="dashboard-range">
-        <button
-          type="button"
-          className={range === "week" ? "btn" : "btn btn-secondary"}
-          aria-pressed={range === "week"}
-          onClick={() => setRange("week")}
-        >
-          Past week
-        </button>
-        <button
-          type="button"
-          className={range === "month" ? "btn" : "btn btn-secondary"}
-          aria-pressed={range === "month"}
-          onClick={() => setRange("month")}
-        >
-          Past month
-        </button>
+      <div className="dashboard-controls">
+        <div className="dashboard-range">
+          <button
+            type="button"
+            className={range === "week" ? "btn" : "btn btn-secondary"}
+            aria-pressed={range === "week"}
+            onClick={() => setRange("week")}
+          >
+            Past week
+          </button>
+          <button
+            type="button"
+            className={range === "month" ? "btn" : "btn btn-secondary"}
+            aria-pressed={range === "month"}
+            onClick={() => setRange("month")}
+          >
+            Past month
+          </button>
+        </div>
+
+        <div className="dashboard-type">
+          <label htmlFor="dashboard-type">Type</label>
+          <select
+            id="dashboard-type"
+            value={type}
+            onChange={(e) => setType(e.target.value)}
+          >
+            <option value="">All Types</option>
+            <option value="air_quality">Air Quality</option>
+            <option value="water_level">Water Level</option>
+            <option value="temperature">Temperature</option>
+          </select>
+        </div>
       </div>
 
-      <label htmlFor="dashboard-type"></label>
-      <select
-        id="dashboard-type"
-        value={type}
-        onChange={(e) => setType(e.target.value)}
-      >
-        <option value="">All Types</option>
-        <option value="air_quality">Air Quality</option>
-        <option value="water_level">Water Level</option>
-        <option value="temperature">Temperature</option>
-      </select>
-
-      {error && <p>{error}</p>}
+      {error && <p className="error-message">{error}</p>}
       {loading && <p>Loading...</p>}
 
       {!loading && !error && stations.length === 0 && (
@@ -89,13 +93,13 @@ export default function StationDashboardPage() {
               <th>Station</th>
               <th>Location</th>
               <th>Type</th>
-              <th>Out-of-range readings</th>
+              <th className="number">Out-of-range readings</th>
             </tr>
           </thead>
           <tbody>
             {stations.map((station, index) => (
               <tr key={station._id}>
-                <td>{index + 1}</td>
+                <td className="mono muted">{index + 1}</td>
                 <td>
                   <Link to={`/stations/${station._id}`}>{station.name}</Link>
                 </td>
@@ -103,7 +107,7 @@ export default function StationDashboardPage() {
                   {station.city}, {station.state}
                 </td>
                 <td>{STATION_TYPE_LABELS[station.type]}</td>
-                <td className="mono">{station.outOfRangeCount}</td>
+                <td className="mono number">{station.outOfRangeCount}</td>
               </tr>
             ))}
           </tbody>
