@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import "./HomePage.css";
 
 export default function HomePage() {
   return (
@@ -11,30 +12,52 @@ export default function HomePage() {
         temperature readings to see how conditions change.
       </p>
       <p>Anyone can browse. Sign up to log your own events and stations.</p>
-      <ul>
-        <li>
-          <Link to="/events">Explore natural events</Link>
-        </li>
-        <li>
-          <h2>
-            <Link to="/stations">Stations</Link>
-          </h2>
-          <p>
-            Check current conditions at air quality, water level, and
-            temperature monitoring stations. Search by city, state, and type,
-            and see each station's latest readings.
-          </p>
-        </li>
-        <li>
-          <h2>
-            <Link to="/stations/dashboard">Station Dashboard</Link>
-          </h2>
-          <p>
-            See which stations have had the most out-of-range readings in the
-            past week or month.
-          </p>
-        </li>
-      </ul>
+      {/* two groups so users see what each half of the app is for */}
+      <div className="home-group">
+        <h2>Natural events</h2>
+        {/* Rishabh: one-line description of this group */}
+        <ul className="home-sections">
+          <li>
+            <h3>
+              <Link to="/events">Events</Link>
+            </h3>
+          </li>
+          <li>
+            <h3>
+              <Link to="/events/summary">Event Summary</Link>
+            </h3>
+          </li>
+        </ul>
+      </div>
+
+      <div className="home-group">
+        <h2>Monitoring stations</h2>
+        {/* usability study: participants didn't know where to find current conditions */}
+        <p className="muted">
+          Current conditions from air quality, water level, and temperature
+          stations.
+        </p>
+        <ul className="home-sections">
+          <li>
+            <h3>
+              <Link to="/stations">Stations</Link>
+            </h3>
+            <p>
+              Search stations by city and see each station&apos;s latest
+              readings.
+            </p>
+          </li>
+          <li>
+            <h3>
+              <Link to="/stations/dashboard">Station Dashboard</Link>
+            </h3>
+            <p>
+              See which stations had the most out-of-range readings in the past
+              week or month.
+            </p>
+          </li>
+        </ul>
+      </div>
     </div>
   );
 }
