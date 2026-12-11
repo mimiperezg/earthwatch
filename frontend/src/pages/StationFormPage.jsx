@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import StationForm from "../components/StationForm.jsx";
 import { userShape } from "../propShapes.js";
 
@@ -60,9 +60,9 @@ export default function StationFormPage({ user }) {
       <StationForm
         initialValues={station}
         onSubmit={handleSubmit}
-        submitLabel={isEdit ? "Save Station" : "Create Station"}
+        onCancel={() => navigate(isEdit ? `/stations/${id}` : "/stations")}
+        submitLabel={isEdit ? "Save Station" : "Add Station"}
       />
-      <Link to={isEdit ? `/stations/${id}` : "/stations"}>Cancel</Link>
     </div>
   );
 }

@@ -11,7 +11,12 @@ const EMPTY = {
   normalMax: "",
 };
 
-export default function StationForm({ initialValues, onSubmit, submitLabel }) {
+export default function StationForm({
+  initialValues,
+  onSubmit,
+  onCancel,
+  submitLabel,
+}) {
   const [values, setValues] = useState({ ...EMPTY, ...initialValues });
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
@@ -43,6 +48,7 @@ export default function StationForm({ initialValues, onSubmit, submitLabel }) {
           name="name"
           value={values.name}
           onChange={handleChange}
+          placeholder="e.g. Boston Charles Station"
           required
         />
       </label>
@@ -53,7 +59,7 @@ export default function StationForm({ initialValues, onSubmit, submitLabel }) {
           name="city"
           value={values.city}
           onChange={handleChange}
-          placeholder="e.g. Boston Charles Station"
+          placeholder="e.g. Boston"
           required
         />
       </label>
@@ -64,7 +70,7 @@ export default function StationForm({ initialValues, onSubmit, submitLabel }) {
           name="state"
           value={values.state}
           onChange={handleChange}
-          placeholder="State"
+          placeholder="e.g. MA"
           maxLength="2"
           required
         />
@@ -86,7 +92,7 @@ export default function StationForm({ initialValues, onSubmit, submitLabel }) {
       </label>
 
       <label>
-        Normal Min
+        Normal min
         <input
           name="normalMin"
           type="number"
@@ -98,7 +104,7 @@ export default function StationForm({ initialValues, onSubmit, submitLabel }) {
       </label>
 
       <label>
-        Normal Max
+        Normal max
         <input
           name="normalMax"
           type="number"
@@ -109,9 +115,19 @@ export default function StationForm({ initialValues, onSubmit, submitLabel }) {
         />
       </label>
 
-      <button type="submit" className="btn" disabled={saving}>
-        {submitLabel}
-      </button>
+      <div className="station-form-actions">
+        <button type="submit" className="btn" disabled={saving}>
+          {submitLabel}
+        </button>
+        <button
+          type="button"
+          className="btn btn-secondary"
+          onClick={onCancel}
+          disabled={saving}
+        >
+          Cancel
+        </button>
+      </div>
     </form>
   );
 }
@@ -126,5 +142,6 @@ StationForm.propTypes = {
     normalMax: PropTypes.number,
   }),
   onSubmit: PropTypes.func.isRequired,
+  onCancel: PropTypes.func.isRequired,
   submitLabel: PropTypes.string.isRequired,
 };
