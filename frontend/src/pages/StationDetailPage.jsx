@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useParams, useNavigate } from "react-router-dom";
+import { Link, useParams, useNavigate, useLocation } from "react-router-dom";
 import { userShape } from "../propShapes.js";
 import ReadingTable from "../components/ReadingTable.jsx";
 import ReadingForm from "../components/ReadingForm.jsx";
@@ -16,6 +16,8 @@ export default function StationDetailPage({ user }) {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+  const fromDashboard = location.state?.from === "dashboard";
   const [editingReading, setEditingReading] = useState(null);
   const [readingToDelete, setReadingToDelete] = useState(null);
   const [deletingReading, setDeletingReading] = useState(false);
@@ -145,8 +147,11 @@ export default function StationDetailPage({ user }) {
   // show the station
   return (
     <div>
-      <Link to="/stations" className="back-link">
-        Back to Stations
+      <Link
+        to={fromDashboard ? "/stations/dashboard" : "/stations"}
+        className="back-link"
+      >
+        {fromDashboard ? "Back to Station Dashboard" : "Back to Stations"}
       </Link>
 
       {/* name on the left, owner actions on the right. they are on same line */}

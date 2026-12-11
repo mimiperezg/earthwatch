@@ -68,11 +68,14 @@
 
 .navbar-user {
   color: var(--color-on-primary);
+  background: var(--color-primary);
+  white-space: nowrap;
   font-size: 0.9rem;
 }
 
 .navbar-btn {
   padding: 0.35rem 0.85rem;
+  white-space: nowrap;
 }
 
 /* white buttons so the sign up and log out show up on the green bar */

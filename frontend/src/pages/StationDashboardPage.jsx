@@ -101,7 +101,12 @@ export default function StationDashboardPage() {
               <tr key={station._id}>
                 <td className="mono muted">{index + 1}</td>
                 <td>
-                  <Link to={`/stations/${station._id}`}>{station.name}</Link>
+                  <Link
+                    to={`/stations/${station._id}`}
+                    state={{ from: "dashboard" }}
+                  >
+                    {station.name}
+                  </Link>
                 </td>
                 <td>
                   {station.city}, {station.state}
