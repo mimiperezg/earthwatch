@@ -2,13 +2,18 @@
 
 A web app for recording and exploring natural events and tracking environmental monitoring stations, built with Node, Express, MongoDB, and React.
 
-- **Live site:** [EarthWatch on Render](https://earthwatch-wypx.onrender.com/)
+- **Live site:** [EarthWatch on Render](https://earthwatch-final.onrender.com/)
+- **Project 3 version:** [EarthWatch (Project 3)](https://earthwatch-wypx.onrender.com/)
 - **Design documents:**
   - Station Monitor (Milena): [Design document](docs/design-document-stations.pdf)
   - Event Tracker (Rishabh): [Design document](docs/design-document-events.pdf)
-- **Video demo and presentation:** [Video on Youtube](https://youtu.be/npgU2CwNGDI)
-- **Slides:** [Presentation](https://docs.google.com/presentation/d/1Qz0Sjyxqo3-u8Q1FVkZ5AhkGZG1RbhNE5olrmL1allw/edit?usp=sharing)
+- **Usability studies:**
+  - Station Monitor (Milena): [Findings and changes](usability/station-monitor.md)
+  - Event Tracker (Rishabh): [Findings and changes](usability/event-tracker.md)
+- **Video demo and presentation:** [Video on Youtube](NEW_VIDEO_URL)
+- **Slides:** [Presentation](https://docs.google.com/presentation/d/1n1yp6srFLlfi-z7Af0q_W56IDrrHjAwBaFs_eiuQqhE/edit?usp=sharing)
 
+NEED TO PUT NEW SCREENSHOTS
 <img src="images/events-screenshot.jpg" alt="Screenshot of the Events page" width="600">
 
 <img src="images/stations-screenshot.png" alt="Screenshot of the Stations page" width="600">
@@ -22,6 +27,28 @@ The objective was to build a full-stack web application with Node + Express + Mo
 
 Anyone can browse events and stations, but users must create an account and log in to add them, and only the author can edit or delete their own records.
 
+For the final version, we iterated on the same application to improve its design, accessibility, and usability, based on usability studies.
+
+## Final Version: Design, Accessibility, and Usability
+
+### Design
+
+- **Goal:** EarthWatch should feel scientific and credible but still friendly for people without a science background.
+- **Research:** we studied the layouts of public data sites people already trust, such as NASA Earth Observatory and USGS Water Data, to see how they present environmental data.
+- **Color:** one solified color palette for the header and main actions, a light page, and red only for delete and out-oone dark green (`#0C2B08`) for the header and main actions, a light page, and red for delete and out-of-range readings. Event types and severity labels each have their own badge color so they can bt distinguished. Approve and cancel buttons are consistent across the application.
+- **Typography:** Inter font for text and this is paired with Roboto Mono for dates, readings, and counts so that data stands out from the rest of the text
+- **Layout:** applied contrast, repetition, alignment, and proximity. The most important information is kept top-left, and related filters are grouped in one row.
+
+### Accessibility
+
+- 0 issues in axe DevTools and a Lighthouse accessibility score of 100 for each page
+- The whole application can be used with only the keyboard with a visible focus outline
+- Every form field has a label. Statuses do not rely on color alone
+
+### Usability
+
+Each of us ran a usability study with participants. See the issues found and changes for the [Station Monitor](usability/station-monitor.md) and the [Event Tracker](usability/event-tracker.md).
+
 ## Features
 
 ### Accounts (shared)
@@ -34,11 +61,11 @@ Anyone can browse events and stations, but users must create an account and log 
 
 - Add a monitoring station with a name, city, state, type (air quality, water level, temperature), and a normal range
 - Browse +1,000 stations, with 20 at a time and pagination
-- Search by city and filter by station type and state
-- Station detail page with the station's full reading history where readings outside the normal range are highlighted in red
+- Station detail page with the station's type, normal range, last reading date, and full reading history. Readings outside the normal range are highlighted
 - Add, edit, and delete readings on your own stations
 - Edit and delete your own stations. Other users don't see these options and the server does not allow changes from anyone but the station's owner
-- Station dashboard that ranks 10 stations with the most out-of-range readings in the past week or month built with a MongoDB aggregation pipeline
+- Station dashboard that ranks the 10 stations with the most out-of-range readings in the past week or month and has a filter for type. It is built with a MongoDB aggregation pipeline
+- Stations list shown as a table with each station's name, location, and type
 - **How to use**: open **Stations** in the navigation bar to browse and use the search box and filters to narrow the list. Click a station's name to see its reading history. To add your own, click **Sign up** or **Log in**, then **+ Add station**. Fill in the form. On your station's page, use the reading form to add readings. There are **Edit** and **Delete** buttons for each reading. Open **Station Dashboard** to see which stations had the most out-of-range readings recently.
 
 ### Event Tracker (Rishabh Kumar)
@@ -61,6 +88,7 @@ Model: Claude Opus 5.5
 - Learning: walkthrough of setting up React with Vite, React hooks, and React Router
 - Debugging: help reading error messages and fixing bugs in imports
 - Dataset: help understanding how to add seed script data to Mockaroo data
+- Final project: Help interpreting axe and Lighthouse results
 
 ### Rishabh Kumar
 
@@ -78,6 +106,8 @@ Model: Claude Opus 5.5 (Claude Code)
 - [Passport](https://www.passportjs.org/) (local strategy) with express-session, connect-mongo, and bcryptjs
 - [Faker](https://fakerjs.dev/) to generate the synthetic events
 - [Mockaroo](https://www.mockaroo.com/) to generate the synthetic stations
+- [Google Fonts](https://fonts.google.com/): Inter and Roboto Mono
+- [axe DevTools](https://www.deque.com/axe/devtools/) and Lighthouse for accessibility testing
 - ESLint and Prettier
 - Separate `package.json` files for the backend (project root) and the frontend (`frontend/`)
 
@@ -108,7 +138,7 @@ By default, the app connects to `mongodb://localhost:27017`. To use another data
    MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/
 ```
 
-4. Import the mock data: in MongoDB Compass, connect to `mongodb://localhost:27017`, create a database named `earthwatch` with a collection named `events`, and import `data/events.json` (1,200 synthetic events). Then load the stations by running `npm run seed:stations`. It reads `db/data/stations.json` (1,000 stations generated with Mockaroo), adds 20 to 50 readings to each one with dates from the last 60 days, and replaces the seeded stations already in the database (stations created by users are kept).
+4. Import the mock data: in MongoDB Compass, connect to `mongodb://localhost:27017`, create a database named `earthwatch` with a collection named `events`, and import `data/events.json` (1,200 synthetic events). Then load the stations by running `npm run seed:stations`. It reads `db/data/stations.json` (1,000 stations generated with Mockaroo), adds 20 to 50 readings to each one with dates from the last 60 days, and replaces the seeded stations already in the database (stations created by users are kept). Rerun `npm run seed:stations` to refresh the reading dates since the dashboard counts the past week and month from today.
 
 5. Build the frontend and start the server:
 
