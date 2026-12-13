@@ -1,17 +1,40 @@
+.dashboard-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+
 .dashboard-range {
   display: flex;
   gap: 0.5rem;
-  margin-bottom: 1.5rem;
+}
+
+/* keep dropdown from not stretching all across page */
+.dashboard-type {
+  width: 12rem;
 }
 
 .dashboard-table {
   width: 100%;
   border-collapse: collapse;
+  background: var(--color-surface);
 }
 
-.dashboard-table th,
-.dashboard-table td {
-  padding: 0.5rem;
+/* have column names small n grey with strong line underneath */
+.dashboard-table th {
   text-align: left;
-  border-bottom: 1px solid #ddd;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  border-bottom: 2px solid var(--color-text);
+}
+
+.dashboard-table td {
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+/* keep data on right */
+.dashboard-table .number {
+  text-align: right;
 }
