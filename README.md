@@ -17,9 +17,9 @@ A web app for recording and exploring natural events and tracking environmental 
 
 <img src="images/summary-screenshot.jpg" alt="Screenshot of the Event Summary page" width="600">
 
-NEED TO PUT NEW SCREENSHOTS
+<img src="images/stations-screenshot.jpg" alt="Screenshot of the Stations page" width="600">
 
-<img src="images/stations-screenshot.png" alt="Screenshot of the Stations page" width="600">
+<img src="images/stations-dashboard-screenshot.jpg" alt="Screenshot of the Station Dashboard page" width="600">
 
 ## Project Objective
 
