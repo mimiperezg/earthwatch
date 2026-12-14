@@ -78,7 +78,7 @@ export default function EventFormPage({ user }) {
       <p className="muted">
         {isEdit
           ? "Update the details and save."
-          : "Record what happened so others can find it. Every field except the description is required."}
+          : "Record what happened so others can find it."}
       </p>
       <EventForm
         options={options}

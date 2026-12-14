@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { apiFetch } from "../api.js";
 import useEventOptions from "../hooks/useEventOptions.js";
 import TypeBadge from "../components/TypeBadge.jsx";
@@ -12,6 +12,8 @@ import "./EventDetailPage.css";
 export default function EventDetailPage({ user }) {
   const { id } = useParams();
   const navigate = useNavigate();
+  // back to the list with the filters the user came from (usability study)
+  const backTo = `/events${useLocation().state?.eventsSearch ?? ""}`;
   const { options } = useEventOptions();
 
   const [result, setResult] = useState(null);
@@ -34,7 +36,7 @@ export default function EventDetailPage({ user }) {
     setDeleteError(null);
     try {
       await apiFetch(`/events/${id}`, { method: "DELETE" });
-      navigate("/events", { replace: true });
+      navigate(backTo, { replace: true });
     } catch (err) {
       setDeleteError(err.message);
       setDeleting(false);
@@ -51,7 +53,7 @@ export default function EventDetailPage({ user }) {
         <p className="error-message" role="alert">
           {result.error}
         </p>
-        <Link to="/events">← Back to events</Link>
+        <Link to={backTo}>← Back to events</Link>
       </section>
     );
   }
@@ -62,7 +64,7 @@ export default function EventDetailPage({ user }) {
 
   return (
     <article className="event-detail">
-      <Link to="/events" className="event-detail-back">
+      <Link to={backTo} className="event-detail-back">
         ← Back to events
       </Link>
 
@@ -84,7 +86,7 @@ export default function EventDetailPage({ user }) {
         <div>
           <dt>Date</dt>
           <dd>
-            <time dateTime={event.date.slice(0, 10)}>
+            <time className="mono" dateTime={event.date.slice(0, 10)}>
               {formatDate(event.date)}
             </time>
           </dd>
@@ -118,9 +120,13 @@ export default function EventDetailPage({ user }) {
 
       <footer className="event-detail-footer">
         <p className="muted">
-          Added {formatDate(event.createdAt)}
-          {event.updatedAt !== event.createdAt &&
-            ` · Last edited ${formatDate(event.updatedAt)}`}
+          Added <span className="mono">{formatDate(event.createdAt)}</span>
+          {event.updatedAt !== event.createdAt && (
+            <>
+              {" · Last edited "}
+              <span className="mono">{formatDate(event.updatedAt)}</span>
+            </>
+          )}
         </p>
         {isAuthor && (
           <div className="event-detail-actions">

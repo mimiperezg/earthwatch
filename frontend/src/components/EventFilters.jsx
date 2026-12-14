@@ -5,7 +5,13 @@ import { optionsShape } from "../propShapes.js";
 import "./EventFilters.css";
 
 // dropdowns and dates apply right away, the location box applies on Search
-export default function EventFilters({ options, filters, onChange, onReset }) {
+export default function EventFilters({
+  options,
+  filters,
+  showMine,
+  onChange,
+  onReset,
+}) {
   const [location, setLocation] = useState(filters.location);
   const [prevLocation, setPrevLocation] = useState(filters.location);
 
@@ -112,6 +118,18 @@ export default function EventFilters({ options, filters, onChange, onReset }) {
         />
       </div>
 
+      {showMine && (
+        <div className="event-filters-mine">
+          <input
+            id="filter-mine"
+            type="checkbox"
+            checked={filters.mine === "1"}
+            onChange={(e) => onChange({ mine: e.target.checked ? "1" : "" })}
+          />
+          <label htmlFor="filter-mine">Only my events</label>
+        </div>
+      )}
+
       <div className="event-filters-reset">
         <button
           type="button"
@@ -135,7 +153,9 @@ EventFilters.propTypes = {
     minSeverity: PropTypes.string.isRequired,
     from: PropTypes.string.isRequired,
     to: PropTypes.string.isRequired,
+    mine: PropTypes.string.isRequired,
   }).isRequired,
+  showMine: PropTypes.bool,
   onChange: PropTypes.func.isRequired,
   onReset: PropTypes.func.isRequired,
 };

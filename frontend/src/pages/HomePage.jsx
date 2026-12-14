@@ -15,17 +15,28 @@ export default function HomePage() {
       {/* two groups so users see what each half of the app is for */}
       <div className="home-group">
         <h2>Natural events</h2>
-        {/* Rishabh: one-line description of this group */}
+        <p className="muted">
+          Wildfires, floods, earthquakes, storms, and volcanic eruptions around
+          the world.
+        </p>
         <ul className="home-sections">
           <li>
             <h3>
               <Link to="/events">Events</Link>
             </h3>
+            <p>
+              Search events by location, type, severity, and date, and log the
+              ones you see.
+            </p>
           </li>
           <li>
             <h3>
               <Link to="/events/summary">Event Summary</Link>
             </h3>
+            <p>
+              See which events are most common, when in the year they happen,
+              and where.
+            </p>
           </li>
         </ul>
       </div>

@@ -53,6 +53,10 @@ export default function SummaryPage() {
     return `/events?${params}`;
   };
 
+  // usability study: people read "busiest month" as the busiest month of the
+  // most common type, so every highlight says which events it counts
+  const scope = type ? `${capitalize(type)} events` : "All event types";
+
   let byType = [];
   let byMonth = [];
   let byRegion = [];
@@ -78,13 +82,27 @@ export default function SummaryPage() {
 
     const busiestMonth = byMonth.reduce((a, b) => (b.value > a.value ? b : a));
     highlights = [
-      { label: "Events", value: data.total.toLocaleString() },
-      { label: "Most common type", value: byType[0]?.label ?? "-" },
+      {
+        label: "Events",
+        value: data.total.toLocaleString(),
+        note: scope,
+        mono: true,
+      },
+      {
+        label: "Most common type",
+        value: byType[0]?.label ?? "-",
+        note: byType[0] ? `${byType[0].value.toLocaleString()} events` : "",
+      },
       {
         label: "Busiest month",
         value: busiestMonth.value ? busiestMonth.label : "-",
+        note: scope,
       },
-      { label: "Most affected region", value: byRegion[0]?.label ?? "-" },
+      {
+        label: "Most affected region",
+        value: byRegion[0]?.label ?? "-",
+        note: scope,
+      },
     ];
   }
 
@@ -166,7 +184,10 @@ export default function SummaryPage() {
             {highlights.map((h) => (
               <div key={h.label} className="summary-page-highlight">
                 <dt>{h.label}</dt>
-                <dd>{h.value}</dd>
+                <dd className={h.mono ? "mono" : undefined}>{h.value}</dd>
+                {h.note && (
+                  <dd className="summary-page-highlight-note">{h.note}</dd>
+                )}
               </div>
             ))}
           </dl>
@@ -178,7 +199,7 @@ export default function SummaryPage() {
               emptyMessage="No events match these filters."
             />
             <BarChart
-              title="Events by month of the year"
+              title={`Events by month of the year (${scope.toLowerCase()})`}
               data={byMonth}
               emptyMessage="No events match these filters."
             />

@@ -39,7 +39,7 @@
 .bar-chart-track {
   height: 0.9rem;
   background: var(--color-bg);
-  border-radius: 999px;
+  border-radius: var(--radius);
   overflow: hidden;
 }
 
@@ -48,7 +48,7 @@
   height: 100%;
   min-width: 2px;
   background: var(--color-chart);
-  border-radius: 999px;
+  border-radius: var(--radius);
 }
 
 .bar-chart-value {

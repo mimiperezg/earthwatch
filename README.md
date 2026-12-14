@@ -13,8 +13,11 @@ A web app for recording and exploring natural events and tracking environmental 
 - **Video demo and presentation:** [Video on Youtube](NEW_VIDEO_URL)
 - **Slides:** [Presentation](https://docs.google.com/presentation/d/1n1yp6srFLlfi-z7Af0q_W56IDrrHjAwBaFs_eiuQqhE/edit?usp=sharing)
 
-NEED TO PUT NEW SCREENSHOTS
 <img src="images/events-screenshot.jpg" alt="Screenshot of the Events page" width="600">
+
+<img src="images/summary-screenshot.jpg" alt="Screenshot of the Event Summary page" width="600">
+
+NEED TO PUT NEW SCREENSHOTS
 
 <img src="images/stations-screenshot.png" alt="Screenshot of the Stations page" width="600">
 
@@ -70,14 +73,14 @@ Each of us ran a usability study with participants. See the issues found and cha
 
 ### Event Tracker (Rishabh Kumar)
 
-- Log an event with a title, type (wildfire, flood, earthquake, storm, volcano), severity from 1 (Minor) to 5 (Extreme), region, location, date, and an optional description
+- Log an event with a title, type (wildfire, flood, earthquake, storm, volcano), severity from 1 (Minor) to 5 (Extreme), region, location, date, and an optional description. Required fields are marked with \*, and a hint explains each severity level
 - Browse 1,200+ events, 20 at a time, with **Previous / Next** pagination
-- Search by location (e.g. "California" or "Japan") and filter by type, region, minimum severity, and date range, then sort by newest, oldest, or most severe
-- Filters and the page number are kept in the URL, so a filtered view can be shared and the Back button works
-- Event detail page with the full report and who posted it
+- Search by location (e.g. "California" or "Japan") and filter by type, region, minimum severity, and date range, then sort by newest, oldest, or most severe. Logged-in users can also show only their own events
+- Filters and the page number are kept in the URL, so a filtered view can be shared, and both the browser's Back button and **Back to events** return to the same filtered list
+- Event detail page with the full report and who posted it. Click anywhere on an event card to open it
 - Edit or delete your own events (with a confirmation popup before deleting). Other users don't see these buttons, and the server rejects edits from anyone but the author
-- Event Summary page with the number of events by type (with average severity), by month of the year, and by region, all from a single MongoDB aggregation. Narrow it down by year, type, or region, and click a type or region to see those events
-- **How to use:** open **Events** in the navigation bar to browse, and use the filters to narrow the list. Click an event's title to read the full report. To add your own, click **Sign up** (or **Log in**), then **+ Log an event**, fill in the form, and click **Add event**. Open one of your events to **Edit** or **Delete** it. Open **Event Summary** to see which events are most common, when they happen, and where.
+- Event Summary page with the number of events by type (with average severity), by month of the year, and by region, all from a single MongoDB aggregation. Narrow it down by year, type, or region, and click a type or region to see those events. Each highlight says which events it counts
+- **How to use:** open **Events** in the navigation bar to browse, and use the filters to narrow the list. Click an event to read the full report. To add your own, click **Sign up** (or **Log in**), then **+ Log an event**, fill in the form, and click **Add event**. Open one of your events to **Edit** or **Delete** it. Open **Event Summary** to see which events are most common, when they happen, and where.
 
 ## GenAI Usage
 
@@ -92,7 +95,7 @@ Model: Claude Opus 5.5
 
 ### Rishabh Kumar
 
-Model: Claude Opus 5.5 (Claude Code)
+Model: Claude Opus 5.5
 
 - Learning: explanations of Passport sessions stored in MongoDB and MongoDB aggregations
 - Testing and verification: testing the API routes and pages, checking ESLint and Prettier, security verification

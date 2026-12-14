@@ -6,6 +6,22 @@ import "./EventForm.css";
 
 const MAX_DESCRIPTION = 2000;
 
+// what each severity level means, so people can pick one (usability study)
+const SEVERITY_HINTS = [
+  "Little or no damage and no one hurt",
+  "Some property damage or road closures",
+  "Homes damaged or people evacuated",
+  "Widespread damage or injuries",
+  "Deaths or damage across a whole region",
+];
+
+// a red star next to required labels. screen readers already hear "required"
+const requiredMark = (
+  <span className="event-form-required" aria-hidden="true">
+    {" *"}
+  </span>
+);
+
 const toFormValues = (event) => ({
   title: event?.title ?? "",
   type: event?.type ?? "",
@@ -45,6 +61,10 @@ export default function EventForm({
 
   return (
     <form className="event-form" onSubmit={handleSubmit}>
+      <p className="event-form-note muted">
+        Fields marked <span className="event-form-required">*</span> are
+        required.
+      </p>
       {error && (
         <p className="error-message" role="alert">
           {error}
@@ -52,7 +72,10 @@ export default function EventForm({
       )}
 
       <div className="event-form-full">
-        <label htmlFor="event-title">Title</label>
+        <label htmlFor="event-title">
+          Title
+          {requiredMark}
+        </label>
         <input
           id="event-title"
           name="title"
@@ -67,7 +90,10 @@ export default function EventForm({
       </div>
 
       <div>
-        <label htmlFor="event-type">Type</label>
+        <label htmlFor="event-type">
+          Type
+          {requiredMark}
+        </label>
         <select
           id="event-type"
           name="type"
@@ -87,12 +113,16 @@ export default function EventForm({
       </div>
 
       <div>
-        <label htmlFor="event-severity">Severity</label>
+        <label htmlFor="event-severity">
+          Severity
+          {requiredMark}
+        </label>
         <select
           id="event-severity"
           name="severity"
           value={values.severity}
           onChange={handleChange}
+          aria-describedby="event-severity-hint"
           required
         >
           <option value="" disabled>
@@ -104,10 +134,18 @@ export default function EventForm({
             </option>
           ))}
         </select>
+        <small id="event-severity-hint" className="muted" aria-live="polite">
+          {values.severity
+            ? SEVERITY_HINTS[values.severity - 1]
+            : "1 is minor, 5 is extreme. Pick one to see what it means."}
+        </small>
       </div>
 
       <div>
-        <label htmlFor="event-date">Date</label>
+        <label htmlFor="event-date">
+          Date
+          {requiredMark}
+        </label>
         <input
           id="event-date"
           name="date"
@@ -120,7 +158,10 @@ export default function EventForm({
       </div>
 
       <div>
-        <label htmlFor="event-region">Region</label>
+        <label htmlFor="event-region">
+          Region
+          {requiredMark}
+        </label>
         <select
           id="event-region"
           name="region"
@@ -140,7 +181,10 @@ export default function EventForm({
       </div>
 
       <div className="event-form-full">
-        <label htmlFor="event-location">Location</label>
+        <label htmlFor="event-location">
+          Location
+          {requiredMark}
+        </label>
         <input
           id="event-location"
           name="location"
@@ -155,12 +199,14 @@ export default function EventForm({
       </div>
 
       <div className="event-form-full">
-        <label htmlFor="event-description">Description</label>
+        <label htmlFor="event-description">
+          Description <span className="muted">(optional)</span>
+        </label>
         <textarea
           id="event-description"
           name="description"
           rows={6}
-          placeholder="What happened? Include anything useful like damage, evacuations, or measurements."
+          placeholder="What happened, and what did it affect? e.g. Strong winds pushed the fire across Route 9 overnight. About 200 homes were evacuated and no injuries were reported."
           value={values.description}
           onChange={handleChange}
           maxLength={MAX_DESCRIPTION}

@@ -8,7 +8,15 @@ import Pagination from "../components/Pagination.jsx";
 import { userShape } from "../propShapes.js";
 import "./EventsPage.css";
 
-const FILTER_KEYS = ["location", "type", "region", "minSeverity", "from", "to"];
+const FILTER_KEYS = [
+  "location",
+  "type",
+  "region",
+  "minSeverity",
+  "from",
+  "to",
+  "mine",
+];
 
 // filters, sort, and page all live in the url so the back button works
 // and a filtered view can be shared or bookmarked
@@ -86,6 +94,7 @@ export default function EventsPage({ user }) {
         <EventFilters
           options={options}
           filters={filters}
+          showMine={Boolean(user)}
           onChange={(updates) => updateParams(updates)}
           onReset={() => setSearchParams(sort === "newest" ? {} : { sort })}
         />

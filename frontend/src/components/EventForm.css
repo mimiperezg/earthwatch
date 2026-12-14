@@ -14,6 +14,27 @@
   margin: 0;
 }
 
+/* same height for text, date, and select fields so the columns line up */
+.event-form input,
+.event-form select {
+  height: 2.6rem;
+}
+
+.event-form-note {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.event-form-required {
+  color: var(--color-danger);
+}
+
+/* hints and the character count sit just under their field */
+.event-form small {
+  display: block;
+  margin-top: 0.25rem;
+}
+
 .event-form-full {
   grid-column: 1 / -1;
 }

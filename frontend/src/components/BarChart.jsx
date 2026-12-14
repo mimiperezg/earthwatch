@@ -26,7 +26,7 @@ export default function BarChart({ title, data, emptyMessage }) {
                 />
               </span>
               <span className="bar-chart-value">
-                {d.value.toLocaleString()}
+                <span className="mono">{d.value.toLocaleString()}</span>
                 {d.note && <span className="muted"> · {d.note}</span>}
               </span>
             </li>

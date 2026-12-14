@@ -142,6 +142,8 @@ router.get("/events/summary", async (req, res) => {
 router.get("/events", async (req, res) => {
   try {
     const filters = readFilters(req.query);
+    // "only my events" only means something when logged in
+    if (req.query.mine === "1" && req.user) filters.authorId = req.user._id;
     const page = Math.max(1, parseInt(req.query.page) || 1);
     const pageSize = Math.min(
       MAX_PAGE_SIZE,

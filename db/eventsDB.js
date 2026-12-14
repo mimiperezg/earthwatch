@@ -10,8 +10,17 @@ const SORTS = {
 const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 // turns the filters from the query string into a mongo query
-const buildQuery = ({ type, region, location, minSeverity, from, to } = {}) => {
+const buildQuery = ({
+  type,
+  region,
+  location,
+  minSeverity,
+  from,
+  to,
+  authorId,
+} = {}) => {
   const query = {};
+  if (authorId) query.authorId = authorId;
   if (type) query.type = type;
   if (region) query.region = region;
   if (location) {

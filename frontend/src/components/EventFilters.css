@@ -9,6 +9,13 @@
   border-radius: var(--radius);
 }
 
+/* date inputs are taller than selects by default, which misaligns the row */
+.event-filters select,
+.event-filters input:not([type="checkbox"]),
+.event-filters .btn {
+  height: 2.6rem;
+}
+
 .event-filters-location {
   grid-column: 1 / -1;
 }
@@ -24,4 +31,20 @@
 
 .event-filters-reset .btn {
   width: 100%;
+}
+
+.event-filters-mine {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.6rem;
+}
+
+.event-filters-mine input {
+  width: auto;
+  margin: 0;
+}
+
+.event-filters-mine label {
+  margin: 0;
 }

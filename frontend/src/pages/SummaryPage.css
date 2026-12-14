@@ -50,6 +50,14 @@
   font-weight: 700;
 }
 
+/* says which events the highlight counts */
+.summary-page-highlight .summary-page-highlight-note {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
 .summary-page-charts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
