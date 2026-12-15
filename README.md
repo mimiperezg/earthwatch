@@ -11,7 +11,7 @@ A web app for recording and exploring natural events and tracking environmental 
   - Station Monitor (Milena): [Findings and changes](usability/station-monitor.md)
   - Event Tracker (Rishabh): [Findings and changes](usability/event-tracker.md)
 - **Video demo and presentation:** [Video on Youtube](https://youtu.be/vtzumSnrW3E)
-- **Slides:** [Presentation](https://docs.google.com/presentation/d/1n1yp6srFLlfi-z7Af0q_W56IDrrHjAwBaFs_eiuQqhE/edit?usp=sharing)
+- **Slides:** [Presentation](https://docs.google.com/presentation/d/1mwzj5y7mwc0DB63mO8nDdmgdNCKr0CrWUAmkjnGzHr4/edit?usp=sharing)
 
 <img src="images/events-screenshot.jpg" alt="Screenshot of the Events page" width="600">
 
