@@ -26,9 +26,11 @@
   text-decoration: none;
 }
 
+/* the links and the account wrap on a phone instead of running off the screen */
 .navbar-menu {
   flex: 1;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
@@ -36,6 +38,7 @@
 
 .navbar-links {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.25rem;
   list-style: none;
   margin: 0;
