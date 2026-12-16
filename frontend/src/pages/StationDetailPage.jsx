@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams, useNavigate, useLocation } from "react-router-dom";
+import { apiFetch } from "../api.js";
 import { userShape } from "../propShapes.js";
 import ReadingTable from "../components/ReadingTable.jsx";
 import ReadingForm from "../components/ReadingForm.jsx";
@@ -8,11 +9,17 @@ import { STATION_TYPE_LABELS } from "../StationTypes.js";
 import { formatReadingDate, daysAgo } from "../stationFormat.js";
 import "./StationDetailPage.css";
 
+// the server's message, or a plain one when the server can't be reached
+const errorText = (err) =>
+  err.status ? err.message : "Could not reach the server. Try again.";
+
 export default function StationDetailPage({ user }) {
   // reads the id part of the URL
   const { id } = useParams();
   const [station, setStation] = useState(null);
   const [error, setError] = useState(null);
+  // a failed delete. shown on the page, so the station stays on screen
+  const [actionError, setActionError] = useState(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const navigate = useNavigate();
@@ -50,15 +57,17 @@ export default function StationDetailPage({ user }) {
 
   const handleDelete = async () => {
     setDeleting(true);
-    const res = await fetch(`/api/stations/${id}`, { method: "DELETE" });
-    if (!res.ok) {
-      const data = await res.json();
+    setActionError(null);
+    try {
+      await apiFetch(`/stations/${id}`, { method: "DELETE" });
+      navigate("/stations");
+    } catch (err) {
+      // also runs when the request never reaches the server, so the dialog
+      // doesn't stay locked on "Working…"
+      setActionError(errorText(err));
       setDeleting(false);
       setConfirmOpen(false);
-      setError(data.error || "Could not delete this station");
-      return;
     }
-    navigate("/stations");
   };
 
   const handleAddReading = async (values) => {
@@ -98,22 +107,20 @@ export default function StationDetailPage({ user }) {
 
   const handleDeleteReading = async () => {
     setDeletingReading(true);
-    const res = await fetch(
-      `/api/stations/${id}/readings/${readingToDelete._id}`,
-      { method: "DELETE" }
-    );
-    setDeletingReading(false);
-    if (!res.ok) {
-      const data = await res.json();
-      setReadingToDelete(null);
-      setError(data.error || "Could not delete reading");
-      return;
+    setActionError(null);
+    try {
+      await apiFetch(`/stations/${id}/readings/${readingToDelete._id}`, {
+        method: "DELETE",
+      });
+      // remove the deleted reading from the list
+      setStation({
+        ...station,
+        readings: station.readings.filter((r) => r._id !== readingToDelete._id),
+      });
+    } catch (err) {
+      setActionError(errorText(err));
     }
-    // remove the deleted reading from the list
-    setStation({
-      ...station,
-      readings: station.readings.filter((r) => r._id !== readingToDelete._id),
-    });
+    setDeletingReading(false);
     setReadingToDelete(null);
   };
 
@@ -121,7 +128,9 @@ export default function StationDetailPage({ user }) {
   if (error) {
     return (
       <div>
-        {error}
+        <p className="error-message" role="alert">
+          {error}
+        </p>
         <Link to="/stations">Back to Stations</Link>
       </div>
     );
@@ -182,6 +191,12 @@ export default function StationDetailPage({ user }) {
           </div>
         )}
       </div>
+
+      {actionError && (
+        <p className="error-message" role="alert">
+          {actionError}
+        </p>
+      )}
 
       {/* key facts have small gray label above each value */}
       <div className="station-facts">
