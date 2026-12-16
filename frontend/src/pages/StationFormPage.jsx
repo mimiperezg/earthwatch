@@ -46,7 +46,11 @@ export default function StationFormPage({ user }) {
   };
 
   if (loadError) {
-    return <p className="error-message">{loadError}</p>;
+    return (
+      <p className="error-message" role="alert">
+        {loadError}
+      </p>
+    );
   }
   if (isEdit && !station) {
     return <p>Loading station...</p>;

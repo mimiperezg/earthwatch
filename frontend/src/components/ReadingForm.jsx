@@ -10,6 +10,7 @@ export default function ReadingForm({
   onSubmit,
   onCancel,
   submitLabel,
+  autoFocus,
 }) {
   const [values, setValues] = useState({ ...EMPTY, ...initialValues });
   const [error, setError] = useState("");
@@ -35,7 +36,11 @@ export default function ReadingForm({
 
   return (
     <form className="reading-form" onSubmit={handleSubmit}>
-      {error && <p className="error-message">{error}</p>}
+      {error && (
+        <p className="error-message" role="alert">
+          {error}
+        </p>
+      )}
 
       <label>
         Value
@@ -46,6 +51,9 @@ export default function ReadingForm({
           value={values.value}
           onChange={handleChange}
           placeholder="e.g. 42.5"
+          // the edit form opens above the table, so Edit on a low row moves
+          // the focus (and the scroll position) up to it
+          autoFocus={autoFocus}
           required
         />
       </label>
@@ -57,14 +65,18 @@ export default function ReadingForm({
           name="date"
           value={values.date}
           onChange={handleChange}
-          placeholder="e.g. smoke from nearby fire"
           required
         />
       </label>
 
       <label>
         Notes
-        <input name="notes" value={values.notes} onChange={handleChange} />
+        <input
+          name="notes"
+          value={values.notes}
+          onChange={handleChange}
+          placeholder="e.g. smoke from nearby fire"
+        />
       </label>
 
       <div className="reading-form-actions">
@@ -95,4 +107,5 @@ ReadingForm.propTypes = {
   onSubmit: PropTypes.func.isRequired,
   onCancel: PropTypes.func,
   submitLabel: PropTypes.string.isRequired,
+  autoFocus: PropTypes.bool,
 };

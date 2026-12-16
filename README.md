@@ -38,7 +38,7 @@ For the final version, we iterated on the same application to improve its design
 
 - **Goal:** EarthWatch should feel scientific and credible but still friendly for people without a science background.
 - **Research:** we studied the layouts of public data sites people already trust, such as NASA Earth Observatory and USGS Water Data, to see how they present environmental data.
-- **Color:** one solified color palette for the header and main actions, a light page, and red only for delete and out-oone dark green (`#0C2B08`) for the header and main actions, a light page, and red for delete and out-of-range readings. Event types and severity labels each have their own badge color so they can bt distinguished. Approve and cancel buttons are consistent across the application.
+- **Color:** one dark green (`#0C2B08`) for the header and main actions, a light page, and red for delete and out-of-range readings. Event types and severity labels each have their own badge color so they can be distinguished. Approve and cancel buttons are consistent across the application.
 - **Typography:** Inter font for text and this is paired with Roboto Mono for dates, readings, and counts so that data stands out from the rest of the text
 - **Layout:** applied contrast, repetition, alignment, and proximity. The most important information is kept top-left, and related filters are grouped in one row.
 

@@ -78,7 +78,11 @@ export default function StationDashboardPage() {
         </div>
       </div>
 
-      {error && <p className="error-message">{error}</p>}
+      {error && (
+        <p className="error-message" role="alert">
+          {error}
+        </p>
+      )}
       {loading && <p>Loading...</p>}
 
       {!loading && !error && stations.length === 0 && (
