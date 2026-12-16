@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import PropTypes from "prop-types";
 import "./ConfirmDialog.css";
 
@@ -13,6 +13,9 @@ export default function ConfirmDialog({
   onCancel,
 }) {
   const dialogRef = useRef(null);
+  // a page can have two dialogs, so each one needs its own title id.
+  // with a shared id both dialogs were announced with the first title
+  const titleId = useId();
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -24,14 +27,14 @@ export default function ConfirmDialog({
     <dialog
       ref={dialogRef}
       className="confirm-dialog"
-      aria-labelledby="confirm-dialog-title"
+      aria-labelledby={titleId}
       // Escape fires cancel, keep react in charge of closing
       onCancel={(e) => {
         e.preventDefault();
         if (!busy) onCancel();
       }}
     >
-      <h2 id="confirm-dialog-title">{title}</h2>
+      <h2 id={titleId}>{title}</h2>
       <p>{message}</p>
       <div className="confirm-dialog-actions">
         <button
