@@ -61,14 +61,18 @@ export default function ReadingForm({
           name="date"
           value={values.date}
           onChange={handleChange}
-          placeholder="e.g. smoke from nearby fire"
           required
         />
       </label>
 
       <label>
         Notes
-        <input name="notes" value={values.notes} onChange={handleChange} />
+        <input
+          name="notes"
+          value={values.notes}
+          onChange={handleChange}
+          placeholder="e.g. smoke from nearby fire"
+        />
       </label>
 
       <div className="reading-form-actions">

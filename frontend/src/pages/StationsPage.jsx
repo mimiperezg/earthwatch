@@ -12,7 +12,8 @@ const PAGE_SIZE = 20;
 export default function StationsPage({ user }) {
   // data from the server
   const [stations, setStations] = useState([]);
-  const [total, setTotal] = useState(0);
+  // null until the first answer arrives, so the page doesn't say "0 stations"
+  const [total, setTotal] = useState(null);
 
   // filters and current page
   const [q, setQ] = useState("");
@@ -136,7 +137,14 @@ export default function StationsPage({ user }) {
       )}
 
       <p className="stations-count">
-        <span className="mono">{total}</span> stations found
+        {total === null ? (
+          !error && "Loading stations…"
+        ) : (
+          <>
+            <span className="mono">{total}</span>{" "}
+            {total === 1 ? "station" : "stations"} found
+          </>
+        )}
       </p>
 
       <table className="stations-table">
