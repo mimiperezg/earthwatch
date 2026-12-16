@@ -2,6 +2,7 @@ import express from "express";
 import { ObjectId } from "mongodb";
 import eventsDB from "../db/eventsDB.js";
 import { requireAuth } from "../lib/auth.js";
+import { parseDate } from "../lib/dates.js";
 import { EVENT_TYPES, REGIONS, SEVERITY_LABELS } from "../lib/eventOptions.js";
 
 const router = express.Router();
@@ -11,16 +12,6 @@ const MAX_TITLE = 100;
 const MAX_LOCATION = 100;
 const MAX_DESCRIPTION = 2000;
 const MAX_PAGE_SIZE = 50;
-const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
-
-// "2025-08-14" -> Date at midnight UTC, or null if it isn't a real date
-const parseDate = (value) => {
-  if (typeof value !== "string" || !DATE_PATTERN.test(value)) return null;
-  const date = new Date(`${value}T00:00:00Z`);
-  // rejects dates like 2025-02-31 that Date would roll over
-  if (isNaN(date) || date.toISOString().slice(0, 10) !== value) return null;
-  return date;
-};
 
 // reads the list filters from the query string, ignoring invalid ones
 const readFilters = (query) => {

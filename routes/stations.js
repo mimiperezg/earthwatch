@@ -1,6 +1,7 @@
 import express from "express";
 import { ObjectId } from "mongodb";
 import { requireAuth } from "../lib/auth.js";
+import { parseDate } from "../lib/dates.js";
 import {
   getStations,
   getStation,
@@ -20,6 +21,14 @@ const STATION_UNITS = {
   temperature: "°C",
 };
 
+// Number() turns "", null, and true into 0 or 1, so a missing value was
+// saved as 0. only numbers and text with a number in it count
+const toNumber = (value) =>
+  typeof value === "number" ||
+  (typeof value === "string" && value.trim() !== "")
+    ? Number(value)
+    : NaN;
+
 // cleans up the station form fields. serves as validation
 const readStation = (body) => {
   const name = String(body.name || "").trim();
@@ -27,14 +36,17 @@ const readStation = (body) => {
   const state = String(body.state || "")
     .trim()
     .toUpperCase();
-  const normalMin = Number(body.normalMin);
-  const normalMax = Number(body.normalMax);
+  const normalMin = toNumber(body.normalMin);
+  const normalMax = toNumber(body.normalMax);
 
   if (name.length < 3 || name.length > 100) {
     return { error: "Name must be 3-100 characters" };
   }
   if (!city) {
     return { error: "City is required" };
+  }
+  if (city.length > 100) {
+    return { error: "City must be 100 characters or less" };
   }
   if (!/^[A-Z]{2}$/.test(state)) {
     return { error: "State must be a 2-letter code like TX" };
@@ -69,7 +81,9 @@ const isOwner = (station, user) =>
 // GET /api/stations - one page of stations, with optional filters
 router.get("/", async (req, res) => {
   try {
-    const { type, q } = req.query;
+    const { type } = req.query;
+    // a repeated ?q= arrives as an array, which made the search throw
+    const q = String(req.query.q || "");
     const state = req.query.state
       ? String(req.query.state).trim().toUpperCase()
       : "";
@@ -181,15 +195,16 @@ router.delete("/:id", requireAuth, async (req, res) => {
 // cleans up the reading form fields
 // returns { reading } or { error } if something is missing or invalid
 const readReading = (body) => {
-  const value = Number(body.value);
-  const date = new Date(body.date);
+  const value = toNumber(body.value);
+  // the same strict date as events, so "December 1" or a number is not a date
+  const date = parseDate(body.date);
   const notes = String(body.notes || "").trim();
 
-  if (body.value === "" || !Number.isFinite(value)) {
+  if (!Number.isFinite(value)) {
     return { error: "Value must be a number" };
   }
-  if (!body.date || isNaN(date)) {
-    return { error: "Date must be a valid date" };
+  if (!date) {
+    return { error: "Date must be a valid date (YYYY-MM-DD)" };
   }
   if (date.getTime() > Date.now() + 24 * 60 * 60 * 1000) {
     return { error: "Date can't be in the future" };
