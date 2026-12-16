@@ -117,6 +117,8 @@ export default function StationDetailPage({ user }) {
         ...station,
         readings: station.readings.filter((r) => r._id !== readingToDelete._id),
       });
+      // the edit form can't save a reading that is gone
+      if (editingReading?._id === readingToDelete._id) setEditingReading(null);
     } catch (err) {
       setActionError(errorText(err));
     }
@@ -258,6 +260,7 @@ export default function StationDetailPage({ user }) {
               onSubmit={handleUpdateReading}
               onCancel={() => setEditingReading(null)}
               submitLabel="Save reading"
+              autoFocus
             />
           </>
         )}

@@ -10,6 +10,7 @@ export default function ReadingForm({
   onSubmit,
   onCancel,
   submitLabel,
+  autoFocus,
 }) {
   const [values, setValues] = useState({ ...EMPTY, ...initialValues });
   const [error, setError] = useState("");
@@ -46,6 +47,9 @@ export default function ReadingForm({
           value={values.value}
           onChange={handleChange}
           placeholder="e.g. 42.5"
+          // the edit form opens above the table, so Edit on a low row moves
+          // the focus (and the scroll position) up to it
+          autoFocus={autoFocus}
           required
         />
       </label>
@@ -95,4 +99,5 @@ ReadingForm.propTypes = {
   onSubmit: PropTypes.func.isRequired,
   onCancel: PropTypes.func,
   submitLabel: PropTypes.string.isRequired,
+  autoFocus: PropTypes.bool,
 };
