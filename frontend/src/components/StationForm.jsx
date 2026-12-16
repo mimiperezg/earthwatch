@@ -11,13 +11,20 @@ const EMPTY = {
   normalMax: "",
 };
 
+// only the form's own fields. when editing, the station also has its
+// readings, and sending those back made the request too big to save
+const toFormValues = (station) =>
+  Object.fromEntries(
+    Object.keys(EMPTY).map((key) => [key, station?.[key] ?? EMPTY[key]])
+  );
+
 export default function StationForm({
   initialValues,
   onSubmit,
   onCancel,
   submitLabel,
 }) {
-  const [values, setValues] = useState({ ...EMPTY, ...initialValues });
+  const [values, setValues] = useState(() => toFormValues(initialValues));
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
 
