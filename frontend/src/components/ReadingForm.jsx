@@ -36,7 +36,11 @@ export default function ReadingForm({
 
   return (
     <form className="reading-form" onSubmit={handleSubmit}>
-      {error && <p className="error-message">{error}</p>}
+      {error && (
+        <p className="error-message" role="alert">
+          {error}
+        </p>
+      )}
 
       <label>
         Value
